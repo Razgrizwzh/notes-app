@@ -1,73 +1,144 @@
-# React + TypeScript + Vite
+# Notes — AI 增强型笔记应用
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一款面向知识工作者的下一代笔记工具，将优雅的写作体验、灵活的信息组织能力与强大的 AI 辅助功能融为一体。
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 开发目标
 
-## React Compiler
+打造一款**美观 × 强大 × 易用 × AI 赋能**的笔记应用：
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **编辑器体验优先**：类似 Linear / Craft 的精致极简设计，沉浸式无干扰写作
+- **自由组织**：支持无限层级文件夹 + 扁平标签系统，随心所欲整理知识
+- **深度 AI 集成**：AI 不是噱头，而是真正理解笔记内容的助手（续写、润色、摘要、问答）
+- **本地优先**：数据默认存储在本地，开放格式（Markdown），用户永远拥有自己的数据
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 当前进度
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+**Phase 1 — 前端 Demo** 已完成并推送至 GitHub，可本地运行。
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 已实现功能
+
+### 编辑器
+
+- 富文本编辑（所见即所得），基于 [TipTap](https://tiptap.dev/)
+- **斜杠命令 `/`**：输入 `/` 弹出菜单，快速插入标题、列表、引用、代码块、分割线
+- **浮动工具栏**：选中文字弹出气泡菜单，支持加粗、斜体、删除线、行内代码、链接、H1/H2
+- **Ctrl+K 插入链接**：弹出 URL 输入框
+- **图片粘贴**：直接将剪贴板中的图片粘贴进笔记（转为 Base64）
+- 完整快捷键支持：`Ctrl+B` 加粗、`Ctrl+I` 斜体、`Ctrl+Z` 撤销、`Ctrl+Y` 重做
+- 代码块语法高亮（基于 lowlight，支持 50+ 语言）
+- 自动保存指示器（500ms 防抖，右上角显示 Saved ✓）
+
+### 笔记组织
+
+- 文件夹：支持创建、折叠/展开、无限层级嵌套
+- 笔记 CRUD：创建、选择、编辑（自动保存）、删除
+- **拖拽整理**：将笔记拖入文件夹，或拖回根目录
+- 笔记置顶 / 取消置顶
+- 搜索过滤：按标题、内容、标签实时搜索
+- 暗色 / 亮色模式切换（自动同步系统偏好，也可手动锁定）
+
+### 数据
+
+- 本地持久化（Zustand + localStorage），刷新不丢失数据
+- Markdown 纯文本导出
+
+---
+
+## 技术栈
+
+| 层次 | 技术 |
+|------|------|
+| 框架 | React + TypeScript |
+| 构建 | Vite |
+| 编辑器 | TipTap（基于 ProseMirror） |
+| 样式 | Tailwind CSS v4 |
+| 状态管理 | Zustand |
+| 图标 | Lucide React |
+| 语言 | 中文界面 |
+
+---
+
+## 本地启动
+
+### 前置要求
+
+- Node.js ≥ 20.19（建议使用 [nvm](https://github.com/nvm-sh/nvm) 管理版本）
+
+### 安装依赖
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 启动开发服务器
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+访问 http://localhost:5173
+
+### 构建生产版本
+
+```bash
+npm run build
+```
+
+产物输出到 `dist/` 目录。
+
+---
+
+## 项目结构
+
+```
+src/
+├── components/
+│   ├── Editor.tsx          # TipTap 编辑器 + 工具栏 + 浮动菜单
+│   ├── Sidebar.tsx         # 文件夹树 + 笔记列表 + 搜索栏
+│   ├── SlashCommandMenu.tsx # / 命令弹出菜单
+│   └── ThemeToggle.tsx     # 暗/亮模式切换
+├── store/
+│   ├── noteStore.ts        # 笔记数据（notes/folders CRUD）
+│   └── uiStore.ts          # UI 状态（主题/搜索/保存状态）
+├── utils/
+│   └── formatDate.ts       # 日期格式化工具
+├── App.tsx                  # 根组件
+├── main.tsx                # 入口文件
+└── index.css               # 全局样式 + Tailwind
+```
+
+---
+
+## 未来计划
+
+### Phase 2 — MVP（进行中）
+
+- [ ] 双向链接 `[[笔记名]]` 渲染与跳转
+- [ ] 多标签系统 + 标签筛选
+- [ ] 全局搜索（标题 + 内容全文，支持正则）
+- [ ] AI 写作辅助：续写 / 润色 / 摘要（接入 Claude API）
+- [ ] 版本历史面板
+- [ ] 数据导出（JSON）
+- [ ] 键盘快捷键体系
+- [ ] 专注模式（打字机模式）
+
+### Beta / GA
+
+- [ ] 云同步（端对端加密，支持多设备）
+- [ ] AI Chat 对话面板（基于笔记内容 RAG）
+- [ ] 语义搜索（向量数据库）
+- [ ] 协作分享（只读链接）
+- [ ] 移动端（iOS / Android）
+- [ ] 本地 AI 模型支持（Ollama）
+
+---
+
+## License
+
+MIT
